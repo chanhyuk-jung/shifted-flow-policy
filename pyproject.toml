@@ -1,0 +1,37 @@
+[build-system]
+requires = ["flit_core >=3.11,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "sfp"
+readme = "README.md"
+dynamic = ["version", "description"]
+dependencies = [
+    "torch",
+    "zarr",
+    "gym",
+    "pygame",
+    "pymunk<7",
+    "shapely",
+    "gdown",
+    "tqdm",
+    "wandb",
+    "click",
+    "h5py",
+    "av",
+    "robomimic==0.3.0",
+    "robosuite==1.4.1",
+    "mujoco<3",
+    "Cython<3",
+    "numpy<2",
+    "scikit-learn",
+    "scikit-image",
+    "einops",
+    "httpx",
+    "huggingface_hub<0.26.0"
+]
+requires-python = "<3.10"
+
+[project.scripts]
+pusht-cli = "sfp.pusht_cli:cli"
+mimicgen-cli = "sfp.mimicgen_cli:cli"
