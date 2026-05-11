@@ -1,8 +1,10 @@
-# Shifted Flow Policy
+## Shifted Flow Policy: Uncertainty-aware Time Reparameterization for Visuomotor Learning  
 
-Official implementation of **Shifted Flow Policy**, proposed in "Shifted Flow Policy: Uncertainty-aware Time Reparameterization for Visuomotor Learning", accpted to *ICRA 2026*
+Dasom Ahn*, Chanhyuk Jung*, Joonki Baek, Sungkeun Yoo, Byoung Chul Ko  
 
-[[Project page]](https://shifted-flow-policy.github.io/)
+**ICRA 2026 Oral Presentation**
+
+Read our [paper](https://shifted-flow-policy.github.io/paper.pdf) or visit our [website](https://shifted-flow-policy.github.io/) for details.
 
 ## Installation
 
