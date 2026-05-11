@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shifted Flow Policy</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>̼🚀</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        -webkit-text-size-adjust: none;
+      }
+
+      body {
+        margin: 40px auto;
+        max-width: 768px;
+        line-height: 1.6;
+        font-size: 18px;
+        padding: 0 10px;
+        font-family: "Public Sans", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      p {
+        margin-top: 10px;
+        margin-bottom: 30px;
+      }
+
+      h1,
+      h2 {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        font-family: "Crimson Text", serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      a:link {
+        text-decoration: none;
+      }
+
+      a:visited {
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      a:active {
+        text-decoration: underline;
+      }
+
+      .paper {
+        font-family: "Crimson Text", serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+
+        text-align: center;
+      }
+
+      .abstract {
+        width: 90%;
+        margin: 0 auto;
+        text-align: justify;
+        max-width: 568px;
+      }
+
+      video {
+        width: 768px;
+      }
+
+      .small-video {
+        width: 180px;
+      }
+
+      img {
+        width: 768px;
+      }
+
+      .small-image {
+        width: 368px;
+      }
+
+      .figure {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        text-align: center;
+        gap: 16px;
+      }
+
+      @media screen and (max-width: 768px) {
+        body {
+          font-size: 15px;
+        }
+
+        video {
+          width: 100%;
+        }
+
+        .small-video {
+          width: 150px;
+        }
+
+        img {
+          width: 100%;
+        }
+
+        .small-image {
+          width: 100%;
+        }
+
+        .grid {
+          justify-content: center;
+        }
+      }
+    </style>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+    ></script>
+  </head>
+
+  <body>
+    <header class="paper">
+      <h1>
+        Shifted Flow Policy: Uncertainty-aware Time Reparameterization for
+        Visuomotor Learning
+      </h1>
+      <p>
+        Dasom Ahn<sup>*</sup>, Chanhyuk Jung<sup>*</sup>, Joonki Baek, Sungkeun
+        Yoo, Byoung Chul Ko
+        <br />
+        <sup>*</sup>equal contribution
+      </p>
+
+      <p>Keimyung University</p>
+
+      <p style="color: red">
+        Oral Presentation @ ICRA, 2026
+        <a href="paper.pdf" style="margin-left: 32px">Paper</a> /
+        <a href="https://github.com/chanhyuk-jung/shifted-flow-policy">Code</a>
+      </p>
+
+      <video playsinline autoplay muted loop>
+        <source src="videos/video_submission.mp4" />
+      </video>
+    </header>
+
+    <hr />
+
+    <div class="abstract">
+      <h1 style="text-align: center">Abstract</h1>
+      <p>
+        Imitation learning for robotics often uses action chunking to mitigate
+        the compounding errors associated with autoregressive policies. By
+        predicting multiple future actions simultaneously, action chunking
+        limits the accumulation of errors but introduces new difficulties. In
+        particular, it relies on outdated observations to predict future
+        actions, which can lead to inaccuracies. In this study, we propose
+        Shifted Flow Policy (SFP), a simple yet effective alternative to action
+        chunking. The SFP reparameterizes time by linearly shifting the time
+        steps for future actions, thereby capturing the natural increase in
+        uncertainty over time. This formulation allows each predicted action to
+        be conditioned on up-to-date observations. Experimental results on the
+        Push-T and MimicGen benchmarks demonstrate that SFP outperforms
+        state-of-the-art action chunking methods across a variety of
+        manipulation tasks by achieving higher success rates and faster
+        inference. These findings suggest that shifted flow provides a robust
+        and practical alternative to action chunking in visuomotor policy
+        learning.
+      </p>
+    </div>
+
+    <hr />
+
+    <h1>Shifted Flow Policy</h1>
+    <img src="imgs/figure-1.jpg" alt="overview of shifted flow policy" />
+    <p>
+      Action chunking predicts a fixed-length sequence of actions that all share
+      the same timestep. Shifted flow assigns linearly increasing timesteps to
+      each action within the prediction window to model future uncertainty.
+    </p>
+
+    <img src="imgs/figure-2.jpg" alt="sampling process of shifted flow" />
+    <p>
+      Timestep \( t \) is continuously shifted as the action index \( k \)
+      increases. By shifting \( t \) at the same rate as that at which it
+      increases, a diagonal pattern emerges where noisy black actions are pushed
+      towards white valid actions. Since the timesteps are simply shifted, the
+      window can be initialized to have timesteps \(t_w = [1, (W−1)/W, \cdots ,
+      2/W, 1/W]\). After generating the first action to execute on the
+      environment from \( O_0 \), the window shifts to the right and adds noise
+      to the end. This process is repeated to continuously generate more
+      actions.
+    </p>
+
+    <hr />
+
+    <h1>Results</h1>
+    <h2>Simulation Rollouts</h2>
+    <div class="grid">
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/square.mp4" />
+        </video>
+        <p>Square</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/threading.mp4" />
+        </video>
+        <p>Threading</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/coffee.mp4" />
+        </video>
+        <p>Coffee</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/three_piece_assembly.mp4" />
+        </video>
+        <p>Three Piece<br />Assembly</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/hammer_cleanup.mp4" />
+        </video>
+        <p>Hammer Cleanup</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/mug_cleanup.mp4" />
+        </video>
+        <p>Mug Cleanup</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/kitchen.mp4" />
+        </video>
+        <p>Kitchen</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/nut_assembly.mp4" />
+        </video>
+        <p>Nut Assembly</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/pick_place.mp4" />
+        </video>
+        <p>Pick Place</p>
+      </div>
+
+      <div>
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/coffee_preparation.mp4" />
+        </video>
+        <p>Coffee Preparation</p>
+      </div>
+    </div>
+
+    <p>The videos above show Shifted Flow Policy rollouts on MimicGen.</p>
+
+    <h2>Comparisons with Action Chunking</h2>
+    <img src="imgs/table-1.png" alt="quantitative results on MimicGen suite" />
+
+    <p>
+      Shifted Flow Policy outperforms existing approaches that rely on action
+      chunking. This becomes noticable in contact-rich tasks where future
+      actions become more uncertain. Shifted Flow Policy is able to account for
+      this uncertainty.
+    </p>
+
+    <div class="figure">
+      <img
+        src="imgs/table-2.png"
+        alt="Quantitative results on Push-T"
+        class="small-image"
+      />
+    </div>
+
+    <p>
+      Shifted Flow Policy is also highly efficient in the sampling process, only
+      requiring one-step instead of multiple in the case of action chunking
+      approaches.
+    </p>
+
+    <h2>Trajectory Visualization</h2>
+    <div
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: 60px;
+      "
+    >
+      <div style="text-align: center">
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/dp.mp4" />
+        </video>
+        <p>Diffusion Policy</p>
+      </div>
+
+      <div style="text-align: center">
+        <video playsinline autoplay loop muted class="small-video">
+          <source src="videos/sfp.mp4" />
+        </video>
+        <p>Shifted Flow Policy</p>
+      </div>
+    </div>
+
+    <p>
+      Shifted Flow Policy treat future actions as more uncertain. This can be
+      seen in the video above. Actions generated by Shifted Flow Policy become
+      more random as the actions are further into the future.
+    </p>
+  </body>
+</html>
